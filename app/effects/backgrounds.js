@@ -668,20 +668,26 @@ FX.register({
     P.speed(0.6)
   ].concat(P.bg('#020611')),
   run: function (el, o, H) {
-    var s = H.canvas(el, { bg: o.bg, ba: o.ba }), x = s.ctx, cols = [o.c1, o.c2, o.c3];
+    /* niedrige Auflösung + weiches Hochskalieren: keine Nähte zwischen den Lichtsäulen */
+    var s = H.canvas(el, { bg: o.bg, ba: o.ba, scale: 0.25 }), x = s.ctx, cols = [o.c1, o.c2, o.c3];
+    s.c.style.filter = 'blur(2px)';
     var stop = H.loop(function (dt, t) {
-      s.clear(0); x.globalCompositeOperation = 'lighter';
+      var W = s.c.width, Hc = s.c.height, k = s.w / W;
+      x.setTransform(1, 0, 0, 1, 0, 0);
+      x.clearRect(0, 0, W, Hc);
+      x.globalCompositeOperation = 'lighter';
       var T = t * o.speed;
       for (var b = 0; b < 3; b++) {
-        var c = cols[b], step = 6;
-        for (var px = 0; px < s.w; px += step) {
-          var n = H.noise(px * 0.003 + b * 10, T * 0.3 + b);
-          var base = s.h * (0.35 + b * 0.1) + n * s.h * 0.15;
-          var hh = s.h * o.height * (0.5 + 0.5 * H.noise(px * 0.006, T * 0.5 + b * 3));
-          var a = o.intensity * (0.4 + 0.6 * Math.max(0, H.noise(px * 0.01, T * 0.7 + b * 5) + 0.3));
+        var c = cols[b];
+        for (var px = 0; px < W; px++) {
+          var cx = px * k;
+          var n = H.noise(cx * 0.003 + b * 10, T * 0.3 + b);
+          var base = Hc * (0.35 + b * 0.1) + n * Hc * 0.15;
+          var hh = Hc * o.height * (0.5 + 0.5 * H.noise(cx * 0.006, T * 0.5 + b * 3));
+          var a = o.intensity * (0.4 + 0.6 * Math.max(0, H.noise(cx * 0.01, T * 0.7 + b * 5) + 0.3));
           var g = x.createLinearGradient(0, base - hh, 0, base);
           g.addColorStop(0, H.rgba(c, 0)); g.addColorStop(0.8, H.rgba(c, a * 0.5)); g.addColorStop(1, H.rgba(c, 0));
-          x.fillStyle = g; x.fillRect(px, base - hh, step + 1, hh);
+          x.fillStyle = g; x.fillRect(px, base - hh, 1, hh);
         }
       }
       x.globalCompositeOperation = 'source-over';

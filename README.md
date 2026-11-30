@@ -4,7 +4,12 @@
 
 Ein Offline-Programm für Windows, mit dem du Web-Effekte im Cyberpunk-Look zusammenstellst und als fertigen Code für deine Website exportierst. Ohne Internet, ohne Programmierkenntnisse, ohne Zusatz-Bibliotheken.
 
-![Cyber FX Studio](docs/screenshot.png)
+![Cyber FX Studio Demo](docs/demo.gif)
+
+| | | |
+|---|---|---|
+| ![Emoji-Spur](docs/emoji-spur.jpg) | ![Leuchtband](docs/leuchtband.jpg) | ![Neon-Button](docs/neon-button.jpg) |
+| Emoji-Spur | Leuchtband | Neon-Button |
 
 ## Download
 
@@ -64,6 +69,8 @@ Die `run`-Funktion darf nur `el`, `o` und `H` benutzen, weil sie beim Export 1:1
 ## English
 
 An offline Windows app for building cyberpunk-style web effects and exporting them as ready-to-use code for your website. No internet, no coding skills and no extra libraries needed.
+
+![Cyber FX Studio](docs/screenshot.png)
 
 ➡️ **[Download the latest version](../../releases/latest)**: `Setup` is a regular installer, `Portable` is a single .exe that runs without installing.
 The app is not code-signed, so on first launch Windows SmartScreen will warn you: click **"More info" → "Run anyway"**.
