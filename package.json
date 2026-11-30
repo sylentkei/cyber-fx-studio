@@ -1,0 +1,62 @@
+{
+  "name": "cyber-fx-studio",
+  "productName": "Cyber FX Studio",
+  "version": "1.0.1",
+  "description": "Offline-Studio für Web-Effekte: Hintergründe, Text, Maus, Buttons, Overlays – mit Export als HTML/JS.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable"
+  },
+  "author": "Sorasonic",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "de.sorasonic.cyberfxstudio",
+    "productName": "Cyber FX Studio",
+    "copyright": "Sorasonic",
+    "electronVersion": "33.4.11",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json",
+      "app/**/*",
+      "build/icon.png"
+    ],
+    "asar": true,
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "signAndEditExecutable": true
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Cyber FX Studio",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerLanguages": [
+        "de_DE",
+        "en_US"
+      ],
+      "language": "1031",
+      "artifactName": "Cyber-FX-Studio-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Cyber-FX-Studio-Portable-${version}.${ext}"
+    }
+  }
+}

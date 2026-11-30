@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:;">
+<title>Cyber FX Studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <div class="brand"><img src="assets/sorasonic.svg" alt="Sorasonic" draggable="false"></div>
+    <div class="logo" data-text="CYBER//FX"><span>CYBER</span><b>//</b><span>FX</span><small>STUDIO</small></div>
+    <div class="search"><span>⌕</span><input id="search" type="text" spellcheck="false"></div>
+    <div class="top-actions">
+      <button id="btnNew" class="tb"></button>
+      <button id="btnOpen" class="tb"></button>
+      <button id="btnSave" class="tb"></button>
+      <button id="btnExport" class="tb primary"></button>
+      <div class="sep"></div>
+      <div class="lang"><button data-lang="de">DE</button><button data-lang="en">EN</button></div>
+      <button id="btnHelp" class="tb icon">?</button>
+    </div>
+  </header>
+
+  <aside id="side">
+    <div id="catlist"></div>
+  </aside>
+
+  <main id="center">
+    <div id="stagebar">
+      <div class="group">
+        <label id="lblView"></label>
+        <select id="device">
+          <option value="full"></option>
+          <option value="1280"></option>
+          <option value="768"></option>
+          <option value="390"></option>
+        </select>
+        <select id="stagebg">
+          <option value="dark"></option>
+          <option value="light"></option>
+          <option value="checker"></option>
+        </select>
+        <label class="chk"><input type="checkbox" id="sample"><span id="lblSample"></span></label>
+      </div>
+      <div class="group">
+        <button id="btnRestart" class="sb"></button>
+        <button id="btnFull" class="sb"></button>
+      </div>
+    </div>
+    <div id="stagewrap"><div id="stage"><div id="empty"></div></div></div>
+    <footer id="status"><span id="stCount"></span><span id="stHint"></span><span id="stFps"></span></footer>
+  </main>
+
+  <aside id="panel">
+    <section id="layers">
+      <h2><span id="hLayers"></span><span class="lbtns"><button id="btnAddLayer" class="mini add"></button><button id="btnClearLayers" class="mini"></button></span></h2>
+      <ul id="layerlist"></ul>
+    </section>
+    <section id="props">
+      <div id="propsHead"></div>
+      <div id="propsBody"></div>
+    </section>
+  </aside>
+</div>
+
+<div id="tip"></div>
+<div id="toast"></div>
+
+<div id="modal" class="hidden">
+  <div class="box">
+    <button class="x" id="modalClose">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="core.js"></script>
+<script src="effects/backgrounds.js"></script>
+<script src="effects/text.js"></script>
+<script src="effects/cursor.js"></script>
+<script src="effects/ui.js"></script>
+<script src="effects/overlays.js"></script>
+<script src="i18n.js"></script>
+<script src="exporter.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
