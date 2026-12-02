@@ -8,8 +8,8 @@ Ein Offline-Programm für Windows, mit dem du Web-Effekte im Cyberpunk-Look zusa
 
 | | | |
 |---|---|---|
-| ![Emoji-Spur](docs/emoji-spur.jpg) | ![Leuchtband](docs/leuchtband.jpg) | ![Neon-Button](docs/neon-button.jpg) |
-| Emoji-Spur | Leuchtband | Neon-Button |
+| ![Synthwave](docs/synthwave.png) | ![Galaxie](docs/galaxie.png) | ![Code-Regen](docs/code-regen.png) |
+| Synthwave-Gitter + Neon-Schild | Galaxie + 3D-Kippkarte | Code-Regen + Entschlüsseln |
 
 ## Download
 
@@ -70,7 +70,7 @@ Die `run`-Funktion darf nur `el`, `o` und `H` benutzen, weil sie beim Export 1:1
 
 An offline Windows app for building cyberpunk-style web effects and exporting them as ready-to-use code for your website. No internet, no coding skills and no extra libraries needed.
 
-![Cyber FX Studio](docs/screenshot.png)
+![Cyber FX Studio](docs/synthwave.png)
 
 ➡️ **[Download the latest version](../../releases/latest)**: `Setup` is a regular installer, `Portable` is a single .exe that runs without installing.
 The app is not code-signed, so on first launch Windows SmartScreen will warn you: click **"More info" → "Run anyway"**.
