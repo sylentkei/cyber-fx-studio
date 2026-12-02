@@ -45,8 +45,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 #top::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 290px; height: 2px; background: linear-gradient(90deg, var(--pink), var(--cyan)); }
 .brand { height: 100%; display: flex; align-items: center; padding-right: 14px; margin-right: -4px; border-right: 1px solid var(--line2); }
-.brand img { height: 60px; display: block; filter: drop-shadow(0 0 1px rgba(0, 240, 255, .9)) drop-shadow(0 0 5px rgba(0, 240, 255, .55)) drop-shadow(0 0 10px rgba(255, 42, 109, .45)); animation: brandFlicker 6s infinite; }
-@keyframes brandFlicker { 0%, 89%, 93%, 100% { opacity: 1; } 90% { opacity: .55; } 91% { opacity: 1; } 92% { opacity: .7; } }
+.brand-in { position: relative; height: 52px; }
+.brand img { height: 52px; display: block; filter: drop-shadow(0 0 6px rgba(255, 42, 109, .35)); }
+.brand .b-main { animation: brandMain 7s infinite; }
+.brand .b-glitch { position: absolute; left: 0; top: 0; opacity: 0; animation: brandGlitch 7s infinite steps(1); }
+@keyframes brandMain { 0%, 88%, 95%, 100% { opacity: 1; transform: none; } 89%, 91%, 93% { opacity: 0; } 90%, 92% { opacity: .6; transform: translateX(2px); } }
+@keyframes brandGlitch { 0%, 88%, 95%, 100% { opacity: 0; transform: none; } 89% { opacity: 1; transform: translateX(-2px); } 90% { opacity: .5; } 91% { opacity: 1; transform: translateX(2px) skewX(-4deg); } 92% { opacity: .4; } 93% { opacity: 1; transform: none; } 94% { opacity: 0; } }
 .logo { position: relative; font: 800 20px/1 var(--ui); letter-spacing: 3px; color: #fff; white-space: nowrap; }
 .logo span { color: var(--cyan); text-shadow: 0 0 10px rgba(0, 240, 255, .7); }
 .logo b { color: var(--pink); margin: 0 2px; text-shadow: 0 0 10px var(--pink); }

@@ -86,5 +86,5 @@ Build from source: `npm install`, `npm start`, `npm run dist`.
 
 ## Lizenz / License
 
-Code: [MIT](LICENSE). Das Sorasonic-Logo (`app/assets/sorasonic.svg`) fällt nicht unter die MIT-Lizenz und darf nicht ohne Erlaubnis weiterverwendet werden.
-The Sorasonic logo (`app/assets/sorasonic.svg`) is not covered by the MIT license and may not be reused without permission.
+Code: [MIT](LICENSE). Die Sorasonic-Logos (`app/assets/sorasonic-logo*.png`) fallen nicht unter die MIT-Lizenz und dürfen nicht ohne Erlaubnis weiterverwendet werden.
+The Sorasonic logos (`app/assets/sorasonic-logo*.png`) are not covered by the MIT license and may not be reused without permission.
