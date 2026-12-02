@@ -1,7 +1,7 @@
 {
   "name": "cyber-fx-studio",
   "productName": "Cyber FX Studio",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Offline-Studio für Web-Effekte: Hintergründe, Text, Maus, Buttons, Overlays – mit Export als HTML/JS.",
   "main": "main.js",
   "scripts": {
